@@ -1,0 +1,16 @@
+# SABER-6D Python dependencies.
+#
+# Install PyTorch separately for your CUDA/Python version, for example:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+numpy
+scipy
+opencv-python
+trimesh
+tensorboard
+tqdm
+pycocotools
+matplotlib
+imgaug
+scikit-image
+torchvision

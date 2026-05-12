@@ -1,0 +1,52 @@
+# macOS / editor metadata
+.DS_Store
+.vscode/
+.idea/
+
+# Assistant / local tool metadata
+.codex/
+.claude/
+.cursor/
+.cache/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and secrets
+.env
+.env.*
+venv/
+.venv/
+env/
+
+# Datasets and local assets
+data
+VOC2012/
+VOCdevkit/
+
+# Training outputs
+Saber_Decoder/
+Saber_EncoderDecoder/
+Saber_Codebooks/
+evaluation/
+runs/
+logs/
+checkpoints/
+previews/
+samples/
+
+# Large model/data artifacts
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.obj
+*.ply
+*.pkl
