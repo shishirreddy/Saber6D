@@ -2,11 +2,11 @@
 
 **Shape Representation Based Implicit Object Pose Estimation**
 
-This repository contains research code for **SABER-6D**, an RGB-based 6D object pose estimation pipeline developed for the ICCV workshop paper:
+This repository contains research code for **SABER-6D**, an RGB-based 6D object pose estimation pipeline developed for the ECCV 2024 workshop paper:
 
 > **SABER-6D: Shape Representation Based Implicit Object Pose Estimation**
 > Shishir Reddy Vutukur, Mengkejiergeli Ba, Benjamin Busam, Matthias Kayser, Gurprit Singh
-> [Published version / DOI](https://doi.org/10.1007/978-3-031-91569-7_5) · [arXiv:2408.05867](https://arxiv.org/abs/2408.05867)
+> [arXiv:2408.05867](https://arxiv.org/abs/2408.05867)
 
 SABER-6D proposes a shape-representation-driven approach for monocular 6D object pose estimation. SABER learns an implicit shape representation of the object at a target pose using an encoder–decoder framework. The encoder predicts rotation-aware latent embedding from the input image, while a DeepSDF-based decoder reconstructs the object shape at the same rotation conditioned on the latent embedding. By learning pose through shape reconstruction, the method captures the geometry and rotational structure of objects more naturally than correspondence-based approaches. SABER can handle symmetric objects without requiring explicit symmetry labels or handcrafted symmetry handling. Since the model learns the full shape representation rather than relying on unique point correspondences, multiple equivalent symmetric poses map to consistent shape embeddings, making the framework inherently symmetry-aware. The pipeline estimates only rotation while an off-the-shelf network like SC-6D is employed for translation estimation during evaluation.
 
@@ -118,17 +118,6 @@ python -m saber.train \
   --decoder-exp-dir Saber_Decoder/obj_000015_decoder
 ```
 
-Resume encoder training:
-
-```bash
-python -m saber.train \
-  --stage encoder \
-  --object-id 15 \
-  --dataset-name lm \
-  --encoder-exp-dir Saber_EncoderDecoder/obj_000015_encoder_decoder \
-  --decoder-exp-dir Saber_Decoder/obj_000015_decoder \
-  --resume-encoder
-```
 
 ## Rotation Codebooks
 
@@ -182,16 +171,12 @@ python -m saber.inference \
 If you use this code, please cite SABER-6D:
 
 ```bibtex
-@inproceedings{vutukur2025saber6d,
-  title     = {SABER-6D: Shape Representation Based Implicit Object Pose Estimation},
-  author    = {Vutukur, Shishir Reddy and Ba, Mengkejiergeli and Busam, Benjamin and Kayser, Matthias and Singh, Gurprit},
-  booktitle = {Computer Vision -- ECCV 2024 Workshops},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {15623},
-  pages     = {60--72},
-  publisher = {Springer},
-  year      = {2025},
-  doi       = {10.1007/978-3-031-91569-7_5},
-  url       = {https://arxiv.org/abs/2408.05867}
+@inproceedings{vutukur2024saber,
+  title={SABER-6D: Shape Representation Based Implicit Object Pose Estimation},
+  author={Vutukur, Shishir Reddy and Ba, Mengkejiergeli and Busam, Benjamin and Kayser, Matthias and Singh, Gurprit},
+  booktitle={European Conference on Computer Vision},
+  pages={60--72},
+  year={2024},
+  organization={Springer}
 }
 ```
