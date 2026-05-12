@@ -47,7 +47,7 @@ class SaberEncoderConfig:
     num_workers: int = 4
     max_iters: int = 100000
     log_every: int = 10
-    preview_every: int = 100
+    preview_every: int = 1000
     overfit_warmup_iters: int = 10000
     overfit_subset_size: int = 1000
     overfit_fixed_batch: bool = False

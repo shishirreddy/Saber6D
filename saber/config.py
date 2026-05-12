@@ -41,13 +41,19 @@ CHANGE_BG_PROB = 0.8
 RZ_ROTATION_AUG = True
 
 DATASET_CONFIG = {
-          'lm': {
-                'width': 640,
-                'height': 480,
-                'id2cls': {v + 1: v for v in range(15)},
-                'train_set': ['train_pbr'],
+        "lm": {
+                "width": 640,
+                "height": 480,
+                "id2cls": {v + 1: v for v in range(15)},
+                "train_set": ["train_pbr"],
         },
-        }
+        "lmo": {
+                "width": 640,
+                "height": 480,
+                "id2cls": {1: 0, 5: 1, 6: 2, 8: 3, 9: 4, 10: 5, 11: 6, 12: 7},
+                "train_set": ["train_pbr"],
+        },
+}
 
 DATASET_TRAINING_CONFIG = {
         "lm": {
@@ -66,7 +72,7 @@ DATASET_TRAINING_CONFIG = {
                         "max_iters": 100000,
                         "num_workers": 4,
                         "log_every": 10,
-                        "preview_every": 100,
+                        "preview_every": 1000,
                         "preview_grid_res": 32,
                         "overfit_warmup_iters": 10000,
                         "overfit_subset_size": 1000,
@@ -85,6 +91,8 @@ DATASET_TRAINING_CONFIG = {
                 },
         },
 }
+
+DATASET_TRAINING_CONFIG["lmo"] = copy.deepcopy(DATASET_TRAINING_CONFIG["lm"])
 
 
 def load_dataset_training_config(dataset_name):

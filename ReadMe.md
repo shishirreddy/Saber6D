@@ -77,7 +77,7 @@ The code expects BOP-style datasets. For LineMOD:
 data/bop/lm/
 ├── models/
 │   ├── obj_000001.ply
-│   ├── obj_000015.ply
+│   ├── obj_000013.ply
 │   └── models_info.json
 ├── train_pbr/
 ├── test/
@@ -96,7 +96,7 @@ The decoder learns a shape representation conditioned on a rotation latent in an
 ```bash
 python -m saber.train \
   --stage decoder \
-  --object-id 15 \
+  --object-id 8 \
   --dataset-name lm \
   --decoder-exp-dir Saber_Decoder/obj_000015_decoder
 ```
@@ -112,10 +112,10 @@ RGB crop -> encoder latent -> decoder SDF loss
 ```bash
 python -m saber.train \
   --stage encoder \
-  --object-id 15 \
+  --object-id 8 \
   --dataset-name lm \
   --encoder-exp-dir Saber_EncoderDecoder/obj_000015_encoder_decoder \
-  --decoder-exp-dir Saber_Decoder/obj_000015_decoder
+  --decoder-exp-dir Saber_Decoder/obj_00008_decoder
 ```
 
 
@@ -152,16 +152,16 @@ Use detections that match the dataset and split being evaluated.
 
 ```bash
 python -m saber.inference \
-  --object-id 15 \
+  --object-id 8 \
   --box-source detections \
   --translation-source file \
   --translation-file path/to/sc6d_or_bop_results.csv \
   --detections-json data/bop/lm/bop22_default_detections_and_segmentations/cosypose_maskrcnn_pbr/challenge2022-524061_lmo-test.json \
   --dataset-root data/bop \
-  --dataset-name lm \
+  --dataset-name lmo \
   --split test \
-  --encoder-exp-dir Saber_EncoderDecoder/obj_000015_encoder_decoder \
-  --rotation-codebook-dir Saber_Codebooks/obj_000015_encoder_observed_rotation_codebook
+  --encoder-exp-dir Saber_EncoderDecoder/obj_000008_encoder_decoder \
+  --rotation-codebook-dir Saber_Codebooks/obj_000008_encoder_observed_rotation_codebook
 ```
 
 ---

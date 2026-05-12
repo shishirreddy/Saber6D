@@ -36,7 +36,7 @@ class SaberDecoderConfig:
     max_iters: int = 220000
     warmup_iters: int = 10000
     log_every: int = 10
-    preview_every: int = 100
+    preview_every: int = 1000
     points_per_item: int = 5000
     num_sdf_samples: int = 60000
     sdf_clamping_distance: float = bop_cfg.DEEPSDF_CLAMPING_DISTANCE
